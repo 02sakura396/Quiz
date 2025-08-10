@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>さくらクイズ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="petals-bg" aria-hidden="true"></div>
+    <main class="container">
+      <header class="header">
+        <img src="396.png" class="header-hero" alt="さくらのまるわかりクイズ バナー" loading="eager" decoding="async" />
+        <h1 class="title">さくらクイズ</h1>
+        <div id="progress" class="progress" aria-live="polite" aria-atomic="true"></div>
+      </header>
+
+      <section id="screen-start" class="card">
+        <p class="lead">全5問の4択クイズです。全問正解でご褒美ページに進めます！</p>
+        <button id="startBtn" class="btn btn-primary">はじめる</button>
+      </section>
+
+      <section id="screen-quiz" class="card hidden" aria-live="polite" aria-atomic="true">
+        <div id="questionText" class="question"></div>
+        <ul id="choices" class="choices" role="list"></ul>
+        <div class="nav-row">
+          <button id="prevBtn" class="btn btn-secondary" type="button">もどる</button>
+          <button id="nextBtn" class="btn btn-primary" type="button" disabled>つぎへ</button>
+        </div>
+      </section>
+
+      <section id="screen-result" class="card hidden" aria-live="polite" aria-atomic="true">
+        <h2 class="result-title">結果発表</h2>
+        <p id="resultSummary" class="result-summary"></p>
+        <details class="details">
+          <summary>各問題の答えを確認</summary>
+          <ol id="reviewList" class="review-list"></ol>
+        </details>
+        <div class="nav-row">
+          <button id="retryBtn" class="btn btn-secondary" type="button">もう一度</button>
+        </div>
+      </section>
+
+      
+
+      <footer class="footer">
+        <small>さくら色ベースのかわいいクイズ ✿</small>
+      </footer>
+    </main>
+
+    <!-- データはJSで編集しやすいように別ファイル化 -->
+    <script src="data/quizData.js"></script>
+    <script src="script.js"></script>
+  </body>
+  </html>
+

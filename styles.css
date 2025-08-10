@@ -1,0 +1,190 @@
+:root {
+  --sakura-50: #fff1f6;
+  --sakura-100: #ffe4ec;
+  --sakura-200: #ffc9da;
+  --sakura-300: #ffb0ca;
+  --sakura-400: #ff96bb;
+  --sakura-500: #ff79a8;
+  --sakura-600: #ff5a93;
+  --sakura-700: #e34483;
+  --rose-800: #c0356d;
+  --ink: #3b1e2a;
+  --muted: #84586a;
+  --white: #ffffff;
+  --shadow: 0 10px 30px rgba(224, 93, 128, 0.18);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Noto Sans JP', system-ui, -apple-system, Segoe UI, Roboto, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Meiryo', sans-serif;
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--sakura-50) 0%, var(--sakura-100) 100%);
+}
+
+.petals-bg::before,
+.petals-bg::after {
+  content: "";
+  position: fixed;
+  inset: -20vh 0 0 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(12px 8px at 60% 40%, var(--sakura-300) 60%, transparent 61%),
+    radial-gradient(12px 8px at 40% 60%, var(--sakura-400) 60%, transparent 61%),
+    radial-gradient(10px 7px at 50% 50%, var(--sakura-200) 60%, transparent 61%);
+  background-size: 60px 60px;
+  background-repeat: repeat;
+  opacity: 0.12;
+  animation: fall 18s linear infinite;
+}
+.petals-bg::after {
+  animation-duration: 24s;
+  animation-delay: -6s;
+  opacity: 0.08;
+}
+@keyframes fall {
+  from { transform: translateY(-10vh) translateX(0); }
+  to { transform: translateY(110vh) translateX(10vw); }
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.header-hero {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--sakura-100);
+}
+.title {
+  margin: 16px 0 8px;
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  color: var(--rose-800);
+}
+.progress {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--sakura-100);
+}
+.hidden { display: none; }
+.lead {
+  margin: 8px 0 16px;
+  color: var(--muted);
+}
+.question {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.choices {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--sakura-100);
+  background: var(--sakura-50);
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, transform .05s ease;
+}
+.choice:hover { border-color: var(--sakura-300); }
+.choice:active { transform: translateY(1px); }
+.choice.selected {
+  border-color: var(--sakura-500);
+  background: #fff5f8;
+}
+.choice input { display: none; }
+.choice .badge {
+  background: var(--sakura-300);
+  color: var(--ink);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .05s ease, box-shadow .15s ease, opacity .2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary {
+  background: var(--sakura-600);
+  color: white;
+  box-shadow: 0 6px 16px rgba(255, 122, 168, .25);
+}
+.btn-primary:hover { background: var(--sakura-700); }
+.btn-secondary {
+  background: var(--sakura-100);
+  color: var(--rose-800);
+}
+.btn-secondary:hover { background: var(--sakura-200); }
+
+.result-title { margin: 4px 0 8px; }
+.result-summary { color: var(--ink); font-weight: 600; }
+
+.details {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--sakura-200);
+}
+.review-list { margin: 8px 0 0; }
+.review-item { margin: 8px 0; }
+.correct { color: #177245; font-weight: 700; }
+.wrong { color: #9b1c31; font-weight: 700; }
+
+/* （ブラウザ編集UIは削除） */
+
+.footer {
+  text-align: center;
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+@media (min-width: 560px) {
+  .choices { grid-template-columns: 1fr 1fr; }
+}
+
